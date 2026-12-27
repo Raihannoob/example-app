@@ -1,6 +1,7 @@
 package routes
 
 import (
+	"app/handlers/posts"
 	laravel "go.laravel.com"
 	"go.laravel.com/config"
 	"go.laravel.com/routing"
@@ -9,6 +10,8 @@ import (
 
 func API(route *routing.Router, cfg *config.Config) {
 	route.Get("/version", version)
+	route.Get("/posts", posts.Index)
+	route.Post("/posts", posts.Store)
 }
 
 func version(*web.Request) *web.Response {
